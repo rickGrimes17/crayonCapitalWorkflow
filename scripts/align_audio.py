@@ -30,13 +30,17 @@ def prompt_hint(text):
 def make_beats(words, total, target, min_sec, max_sec):
     if not words or total <= 0:
         raise ValueError('No word timestamps or invalid audio duration')
+    normalized = []
+    for word in words:
+        start = max(0.0, min(float(word['start']), total))
+        if normalized:
+            start = max(start, normalized[-1]['start'])
+        end = max(start, min(float(word['end']), total))
+        normalized.append({**word, 'start': start, 'end': end})
+    words = normalized
     groups, group = [], []
     for i, word in enumerate(words):
-        start, end = float(word['start']), float(word['end'])
-        if not (0 <= start <= end <= total + 0.05):
-            raise ValueError(f'Invalid word timestamps: {word}')
-        if i and start < float(words[i-1]['start']):
-            raise ValueError('Word timestamps are not ordered')
+        start, end = word['start'], word['end']
         group.append(word)
         length = end - float(group[0]['start'])
         next_word = words[i+1] if i+1 < len(words) else None
