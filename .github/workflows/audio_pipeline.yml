@@ -1,0 +1,130 @@
+name: Audio pipeline
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['generate_voiceover.py', '**/generate_voiceover.py']
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: Path to generate_voiceover.py
+        required: false
+        default: generate_voiceover.py
+        type: string
+concurrency:
+  group: audio-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  voiceover:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    outputs:
+      work_dir: ${{ steps.locate.outputs.work_dir }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: locate
+        shell: bash
+        env:
+          INPUT_PATH: ${{ inputs.script_path }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+            script="${INPUT_PATH:-generate_voiceover.py}"
+          else
+            if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              mapfile -t paths < <(git diff-tree --root --no-commit-id --name-only -r HEAD | grep -E '(^|/)generate_voiceover\.py$' || true)
+            else
+              mapfile -t paths < <(git diff --name-only "$BEFORE" HEAD | grep -E '(^|/)generate_voiceover\.py$' || true)
+            fi
+            if (( ${#paths[@]} != 1 )); then echo 'Expected exactly one changed generate_voiceover.py; use workflow_dispatch to select one.' >&2; exit 1; fi
+            script="${paths[0]}"
+          fi
+          [[ "$script" != /* && "$script" != *$'\n'* && "$(basename "$script")" == generate_voiceover.py && -f "$script" ]] || { echo 'Invalid script path' >&2; exit 1; }
+          dir="$(dirname "$script")"
+          resolved="$(realpath "$dir")"
+          [[ "$resolved" == "$GITHUB_WORKSPACE" || "$resolved" == "$GITHUB_WORKSPACE/"* ]] || exit 1
+          echo "work_dir=$dir" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-audio.txt
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ${{ steps.locate.outputs.work_dir }}/output/chunks
+          key: ${{ runner.os }}-tts-chunks-${{ github.ref_name }}-${{ hashFiles('**/generate_voiceover.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-tts-chunks-${{ github.ref_name }}-${{ hashFiles('**/generate_voiceover.py') }}-
+      - name: Generate narration
+        working-directory: ${{ steps.locate.outputs.work_dir }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate_voiceover.py
+      - name: Save partial chunks
+        if: always() && steps.cache.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ steps.locate.outputs.work_dir }}/output/chunks
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Verify outputs
+        working-directory: ${{ steps.locate.outputs.work_dir }}
+        run: test -s output/narration.wav && test -s output/clean_transcript.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-raw-${{ github.run_id }}
+          path: |
+            ${{ steps.locate.outputs.work_dir }}/output/narration.wav
+            ${{ steps.locate.outputs.work_dir }}/output/clean_transcript.txt
+          if-no-files-found: error
+          retention-days: 30
+  transcribe:
+    needs: voiceover
+    runs-on: ubuntu-latest
+    env:
+      WORK_DIR: ${{ needs.voiceover.outputs.work_dir }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-audio.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio-raw-${{ github.run_id }}
+          path: ${{ needs.voiceover.outputs.work_dir }}/output
+      - name: Align audio
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python scripts/align_audio.py --wav "$WORK_DIR/output/narration.wav" --transcript "$WORK_DIR/output/clean_transcript.txt" --out-txt "$WORK_DIR/output/timecoded_script.txt" --out-json "$WORK_DIR/output/beats.json"
+      - name: Publish audio and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="audio-${BRANCH//\//-}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$BRANCH" --prerelease --title "Audio: $BRANCH" --notes "Narration for $BRANCH"
+          fi
+          gh release upload "$tag" "$WORK_DIR/output/narration.wav" --clobber
+          export AUDIO_TAG="$tag"
+          python scripts/write_audio_manifest.py
+      - name: Commit lightweight outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$WORK_DIR/output/clean_transcript.txt" "$WORK_DIR/output/timecoded_script.txt" "$WORK_DIR/output/beats.json" "$WORK_DIR/output/pipeline_manifest.json"
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore(audio): add aligned beats and transcript [skip ci]'
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
