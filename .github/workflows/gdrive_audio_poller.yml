@@ -1,0 +1,105 @@
+name: Drive audio poller
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      folder_id:
+        description: Public Google Drive folder ID (optional)
+        type: string
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: gdrive-audio-poller
+  cancel-in-progress: false
+jobs:
+  poll-and-generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install -r requirements-audio.txt
+      - name: Pick one Drive script
+        id: poll
+        env:
+          GDRIVE_FOLDER_ID: ${{ inputs.folder_id || '15x_KMQ3kTsMlTHWPZb8gFejkVGPttwIj' }}
+        run: |
+          python scripts/poll_gdrive.py
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path('output/gdrive_pick.json').read_text(encoding='utf-8'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              for key in ('found', 'branch', 'slug'):
+                  value = str(data.get(key, '')).lower() if key == 'found' else data.get(key, '')
+                  out.write(f'{key}={value}\n')
+          PY
+      - name: Create episode branch
+        if: steps.poll.outputs.found == 'true'
+        env:
+          BRANCH: ${{ steps.poll.outputs.branch }}
+        run: git checkout -b "$BRANCH"
+      - name: Restore narration chunks
+        if: steps.poll.outputs.found == 'true'
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: output/chunks
+          key: ${{ runner.os }}-drive-tts-${{ steps.poll.outputs.slug }}-${{ hashFiles('generate_voiceover.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-drive-tts-${{ steps.poll.outputs.slug }}-${{ hashFiles('generate_voiceover.py') }}-
+      - name: Generate narration
+        if: steps.poll.outputs.found == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate_voiceover.py
+      - name: Save narration chunks
+        if: always() && steps.cache.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: output/chunks
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Verify narration and transcript
+        if: steps.poll.outputs.found == 'true'
+        run: |
+          test -s output/narration.wav
+          python scripts/ensure_transcript.py
+          test -s output/clean_transcript.txt
+      - name: Align audio
+        if: steps.poll.outputs.found == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python scripts/align_audio.py --wav output/narration.wav --transcript output/clean_transcript.txt
+      - name: Write manifest
+        if: steps.poll.outputs.found == 'true'
+        env:
+          WORK_DIR: .
+          BRANCH: ${{ steps.poll.outputs.branch }}
+          AUDIO_STORAGE: git
+        run: |
+          python scripts/write_audio_manifest.py
+          cp output/pipeline_manifest.json output/audio_manifest.json
+      - name: Commit and push episode
+        if: steps.poll.outputs.found == 'true'
+        env:
+          BRANCH: ${{ steps.poll.outputs.branch }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- generate_voiceover.py output/narration.wav output/beats.json output/timecoded_script.txt output/clean_transcript.txt output/pipeline_manifest.json output/audio_manifest.json
+          git commit -m 'chore(audio): add Drive episode and aligned outputs [skip ci]'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$BRANCH"

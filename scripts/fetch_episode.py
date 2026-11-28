@@ -29,8 +29,12 @@ def main():
     manifest = json.loads((out / 'pipeline_manifest.json').read_text(encoding='utf-8'))
     if manifest['branch'] != args.branch:
         raise ValueError('Manifest branch does not match requested branch')
-    subprocess.run(['gh', 'release', 'download', manifest['audio_release_tag'], '--pattern', 'narration.wav',
-                    '--dir', str(out), '--clobber'], check=True)
+    if manifest.get('audio_release_tag'):
+        subprocess.run(['gh', 'release', 'download', manifest['audio_release_tag'], '--pattern', 'narration.wav',
+                        '--dir', str(out), '--clobber'], check=True)
+    else:
+        audio = str(directory / 'output' / 'narration.wav')
+        (out / 'narration.wav').write_bytes(run('git', 'show', f'refs/remotes/origin/{args.branch}:{audio}'))
 
 
 if __name__ == '__main__':

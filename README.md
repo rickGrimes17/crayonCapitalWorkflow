@@ -46,3 +46,13 @@ The intended sequence is:
 4. Upload the finished video to Google Drive, using access configured in the task environment.
 
 These names and commands describe the intended integration; availability, exact interfaces, sound-effect licensing, rendering, and Drive upload still need to be checked in the separate visual-production environment.
+
+## Drive episode inbox
+
+Put a completed Python file named `<date>-<slug>.py` (for example `nov-28-salad-oil.py`) in the public Drive folder `15x_KMQ3kTsMlTHWPZb8gFejkVGPttwIj`. The poller converts its filename to `episodes/nov-28-salad-oil` and skips it if that branch already exists. Keep folder access **Anyone with the link: Viewer**; only trusted accounts should have edit access. Script content is publicly readable.
+
+The Drive poller runs every 30 minutes and can also be started manually with an optional folder ID. It selects at most one unprocessed file per run. Because the public embedded Drive listing does not reliably expose upload times, if multiple unprocessed files are present the poller stops with an error; leave only one pending file in the folder. Scheduled runs can be delayed; existing branches are treated as processed, so delete or rename an episode branch only if you intend to allow another run. Use unique names and avoid slug collisions. Failed runs that never pushed a branch can be retried; chunk caching helps when the generator supports it. Scheduled runs can retry failed scripts and consume quota.
+
+The generator must create `output/narration.wav` and `output/clean_transcript.txt`. If the transcript is missing, the workflow can derive it from a literal `BLOCKS` list of `(style, narration)` pairs, stripping angle-bracket cues. This fallback does not check whether generated speech matches that text. The workflow commits the WAV and lightweight outputs to the episode branch; unlike the direct-push workflow, the Drive workflow stores the WAV in Git history. Its `audio_manifest.json` and `pipeline_manifest.json` include the raw GitHub audio URL.
+
+The AST filter blocks selected imports and patterns but is **not a sandbox**. The downloaded Python executes with access to `GEMINI_API_KEY`; run only scripts from trusted editors. Never place secrets in the public folder. The Drive upload and the Google Drive polling format need end-to-end verification.
