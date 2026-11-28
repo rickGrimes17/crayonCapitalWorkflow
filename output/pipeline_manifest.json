@@ -1,0 +1,11 @@
+{
+  "branch": "episodes/nov-28-test-salad-oil",
+  "generated_at_utc": "2026-11-28T16:31:43.201842+00:00",
+  "audio_release_tag": "audio-episodes-nov-28-test-salad-oil",
+  "audio_download_url": "https://github.com/rickGrimes17/crayonCapitalWorkflow/releases/download/audio-episodes-nov-28-test-salad-oil/narration.wav",
+  "audio_duration_sec": 72.8,
+  "beat_count": 17,
+  "clean_transcript": "clean_transcript.txt",
+  "timecoded_script": "timecoded_script.txt",
+  "beats": "beats.json"
+}
