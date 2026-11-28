@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 DEFAULT_FOLDER_ID = "15x_KMQ3kTsMlTHWPZb8gFejkVGPttwIj"
 ALLOWED_IMPORTS = {
     "argparse", "base64", "collections", "dataclasses", "datetime", "hashlib",
-    "io", "json", "math", "os", "pathlib", "re", "struct", "sys", "time",
+    "io", "json", "math", "os", "pathlib", "random", "re", "struct", "sys", "time", "traceback",
     "typing", "wave",
 }
 FORBIDDEN_IMPORTS = {"http", "requests", "shutil", "socket", "subprocess", "urllib"}
@@ -142,7 +142,7 @@ def validate_script(source: bytes, filename: str) -> str:
             if root in FORBIDDEN_IMPORTS:
                 raise ValueError(f"{filename}: forbidden import {module!r}")
             if root == "google":
-                if module not in {"google", "google.genai"}:
+                if not (module == "google" or module == "google.genai" or module.startswith("google.genai.")):
                     raise ValueError(f"{filename}: Google import {module!r} is not allowed")
             elif root not in ALLOWED_IMPORTS:
                 raise ValueError(f"{filename}: import {module!r} is not in the allowed list")
@@ -215,8 +215,7 @@ def main(argv=None) -> int:
             print('No unprocessed .py files found in the public Drive folder.')
             return 0
 
-        if len(candidates) > 1:
-            raise ValueError('More than one unprocessed script: Drive embedded listing does not expose reliable upload times; leave only one pending script to avoid selecting the wrong one')
+        candidates.sort(key=lambda c: c[1])
 
         item, slug, branch = candidates[0]
         source = download_file(item["id"])
