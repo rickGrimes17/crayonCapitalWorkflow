@@ -1,0 +1,90 @@
+[
+  {
+    "index": 1,
+    "start": 0.0,
+    "end": 4.32,
+    "spoken_duration": 4.32,
+    "clip_duration": 4.32,
+    "duration_sec": 4.32,
+    "timestamp": "(0:00)",
+    "filename": "0-00.png",
+    "text": "You get paid on Friday. Your car insurance is due the day before."
+  },
+  {
+    "index": 2,
+    "start": 4.32,
+    "end": 7.86,
+    "spoken_duration": 3.54,
+    "clip_duration": 3.54,
+    "duration_sec": 3.54,
+    "timestamp": "(0:04)",
+    "filename": "0-04.png",
+    "text": "On paper, you earn enough for every bill this month."
+  },
+  {
+    "index": 3,
+    "start": 7.86,
+    "end": 12.48,
+    "spoken_duration": 4.62,
+    "clip_duration": 5.339999999999999,
+    "duration_sec": 5.339999999999999,
+    "timestamp": "(0:08)",
+    "filename": "0-08.png",
+    "text": "On Thursday, the insurance payment still puts your account below zero."
+  },
+  {
+    "index": 4,
+    "start": 13.2,
+    "end": 17.4,
+    "spoken_duration": 4.199999999999999,
+    "clip_duration": 4.199999999999999,
+    "duration_sec": 4.199999999999999,
+    "timestamp": "(0:13)",
+    "filename": "0-13.png",
+    "text": "So, you draw two columns on a sheet of paper. In one, you"
+  },
+  {
+    "index": 5,
+    "start": 17.4,
+    "end": 21.86,
+    "spoken_duration": 4.460000000000001,
+    "clip_duration": 4.460000000000001,
+    "duration_sec": 4.460000000000001,
+    "timestamp": "(0:17)",
+    "filename": "0-17.png",
+    "text": "write what comes out before payday. In the other, you write what can wait."
+  },
+  {
+    "index": 6,
+    "start": 21.86,
+    "end": 25.62,
+    "spoken_duration": 3.7600000000000016,
+    "clip_duration": 4.140000000000001,
+    "duration_sec": 4.140000000000001,
+    "timestamp": "(0:22)",
+    "filename": "0-22.png",
+    "text": "There's enough money for both columns, just not on the same day."
+  },
+  {
+    "index": 7,
+    "start": 26.0,
+    "end": 30.22,
+    "spoken_duration": 4.219999999999999,
+    "clip_duration": 4.219999999999999,
+    "duration_sec": 4.219999999999999,
+    "timestamp": "(0:26)",
+    "filename": "0-26.png",
+    "text": "Your insurer lets you move the due date without a fee. Next month,"
+  },
+  {
+    "index": 8,
+    "start": 30.22,
+    "end": 32.49,
+    "spoken_duration": 2.270000000000003,
+    "clip_duration": 2.270000000000003,
+    "duration_sec": 2.270000000000003,
+    "timestamp": "(0:30)",
+    "filename": "0-30.png",
+    "text": "the bill is the same. The order is different."
+  }
+]

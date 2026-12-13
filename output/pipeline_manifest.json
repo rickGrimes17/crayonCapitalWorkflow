@@ -1,0 +1,11 @@
+{
+  "branch": "episodes/integration-smoke-20261213-6b1e41",
+  "generated_at_utc": "2026-12-13T07:00:53.915016+00:00",
+  "audio_release_tag": "audio-episodes-integration-smoke-20261213-6b1e41",
+  "audio_download_url": "https://github.com/rickGrimes17/crayonCapitalWorkflow/releases/download/audio-episodes-integration-smoke-20261213-6b1e41/narration.wav",
+  "audio_duration_sec": 32.49,
+  "beat_count": 8,
+  "clean_transcript": "clean_transcript.txt",
+  "timecoded_script": "timecoded_script.txt",
+  "beats": "beats.json"
+}
