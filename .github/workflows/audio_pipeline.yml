@@ -2,11 +2,11 @@ name: Audio pipeline
 on:
   push:
     branches-ignore: [main]
-    paths: ['generate_voiceover.py', '**/generate_voiceover.py']
+    paths: ['generate_voiceover.py', '**/generate_voiceover.py', 'voiceover_config.json', '**/voiceover_config.json']
   workflow_dispatch:
     inputs:
       script_path:
-        description: Path to generate_voiceover.py
+        description: Path to generate_voiceover.py or voiceover_config.json
         required: false
         default: generate_voiceover.py
         type: string
@@ -37,14 +37,17 @@ jobs:
             script="${INPUT_PATH:-generate_voiceover.py}"
           else
             if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-              mapfile -t paths < <(git diff-tree --root --no-commit-id --name-only -r HEAD | grep -E '(^|/)generate_voiceover\.py$' || true)
+              mapfile -t paths < <(git diff-tree --root --no-commit-id --name-only -r HEAD | grep -E '(^|/)(generate_voiceover\.py|voiceover_config\.json)$' || true)
             else
-              mapfile -t paths < <(git diff --name-only "$BEFORE" HEAD | grep -E '(^|/)generate_voiceover\.py$' || true)
+              mapfile -t paths < <(git diff --name-only "$BEFORE" HEAD | grep -E '(^|/)(generate_voiceover\.py|voiceover_config\.json)$' || true)
             fi
-            if (( ${#paths[@]} != 1 )); then echo 'Expected exactly one changed generate_voiceover.py; use workflow_dispatch to select one.' >&2; exit 1; fi
+            if (( ${#paths[@]} != 1 )); then echo 'Expected exactly one changed voiceover input; use workflow_dispatch to select one.' >&2; exit 1; fi
             script="${paths[0]}"
           fi
-          [[ "$script" != /* && "$script" != *$'\n'* && "$(basename "$script")" == generate_voiceover.py && -f "$script" ]] || { echo 'Invalid script path' >&2; exit 1; }
+          base="$(basename "$script")"
+          [[ "$script" != /* && "$script" != *$'\n'* && ( "$base" == generate_voiceover.py || "$base" == voiceover_config.json ) && -f "$script" ]] || { echo 'Invalid voiceover input path' >&2; exit 1; }
+          [[ "$(realpath "$script")" == "$GITHUB_WORKSPACE/"* ]] || { echo 'Input must be inside workspace' >&2; exit 1; }
+          echo "input_name=$base" >> "$GITHUB_OUTPUT"
           dir="$(dirname "$script")"
           resolved="$(realpath "$dir")"
           [[ "$resolved" == "$GITHUB_WORKSPACE" || "$resolved" == "$GITHUB_WORKSPACE/"* ]] || exit 1
@@ -57,14 +60,20 @@ jobs:
         id: cache
         with:
           path: ${{ steps.locate.outputs.work_dir }}/output/chunks
-          key: ${{ runner.os }}-tts-chunks-${{ github.ref_name }}-${{ hashFiles('**/generate_voiceover.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ runner.os }}-tts-chunks-${{ github.ref_name }}-${{ hashFiles('**/generate_voiceover.py', '**/voiceover_config.json', 'scripts/run_tts.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            ${{ runner.os }}-tts-chunks-${{ github.ref_name }}-${{ hashFiles('**/generate_voiceover.py') }}-
+            ${{ runner.os }}-tts-chunks-${{ github.ref_name }}-${{ hashFiles('**/generate_voiceover.py', '**/voiceover_config.json', 'scripts/run_tts.py') }}-
       - name: Generate narration
         working-directory: ${{ steps.locate.outputs.work_dir }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python generate_voiceover.py
+          INPUT_NAME: ${{ steps.locate.outputs.input_name }}
+        run: |
+          if [[ "$INPUT_NAME" == voiceover_config.json ]]; then
+            python "$GITHUB_WORKSPACE/scripts/run_tts.py" --config "$INPUT_NAME" --out-dir output
+          else
+            python generate_voiceover.py
+          fi
       - name: Save partial chunks
         if: always() && steps.cache.outcome == 'success'
         uses: actions/cache/save@v4

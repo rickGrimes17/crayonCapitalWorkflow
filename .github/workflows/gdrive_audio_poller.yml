@@ -30,7 +30,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           pip install -r requirements-audio.txt
-      - name: Pick one Drive script
+      - name: Pick one Drive episode
         id: poll
         env:
           GDRIVE_FOLDER_ID: ${{ inputs.folder_id || '15x_KMQ3kTsMlTHWPZb8gFejkVGPttwIj' }}
@@ -41,7 +41,7 @@ jobs:
           from pathlib import Path
           data = json.loads(Path('output/gdrive_pick.json').read_text(encoding='utf-8'))
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
-              for key in ('found', 'branch', 'slug'):
+              for key in ('found', 'branch', 'slug', 'input_type'):
                   value = str(data.get(key, '')).lower() if key == 'found' else data.get(key, '')
                   out.write(f'{key}={value}\n')
           PY
@@ -56,11 +56,16 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: output/chunks
-          key: ${{ runner.os }}-drive-tts-${{ steps.poll.outputs.slug }}-${{ hashFiles('generate_voiceover.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ runner.os }}-drive-tts-${{ steps.poll.outputs.slug }}-${{ hashFiles('voiceover_config.json', 'generate_voiceover.py', 'scripts/run_tts.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            ${{ runner.os }}-drive-tts-${{ steps.poll.outputs.slug }}-${{ hashFiles('generate_voiceover.py') }}-
-      - name: Generate narration
-        if: steps.poll.outputs.found == 'true'
+            ${{ runner.os }}-drive-tts-${{ steps.poll.outputs.slug }}-${{ hashFiles('voiceover_config.json', 'generate_voiceover.py', 'scripts/run_tts.py') }}-
+      - name: Generate narration from episode config
+        if: steps.poll.outputs.found == 'true' && steps.poll.outputs.input_type == 'config'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/run_tts.py --config voiceover_config.json --out-dir output
+      - name: Generate narration with legacy script
+        if: steps.poll.outputs.found == 'true' && steps.poll.outputs.input_type == 'legacy'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate_voiceover.py
@@ -99,7 +104,12 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- generate_voiceover.py output/narration.wav output/beats.json output/timecoded_script.txt output/clean_transcript.txt output/pipeline_manifest.json output/audio_manifest.json
+          if [[ "${{ steps.poll.outputs.input_type }}" == config ]]; then
+            git add -f -- voiceover_config.json
+          else
+            git add -f -- generate_voiceover.py
+          fi
+          git add -f -- output/narration.wav output/beats.json output/timecoded_script.txt output/clean_transcript.txt output/pipeline_manifest.json output/audio_manifest.json
           git commit -m 'chore(audio): add Drive episode and aligned outputs [skip ci]'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$BRANCH"

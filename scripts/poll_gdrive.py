@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select and validate the newest unprocessed Python script in a public Drive folder."""
+"""Select one unprocessed config or legacy script from a public Drive folder."""
 
 from __future__ import annotations
 
@@ -161,6 +161,29 @@ def validate_script(source: bytes, filename: str) -> str:
     return text
 
 
+
+def validate_voiceover_config(config: object, filename: str) -> None:
+    """Validate the public episode data contract without executing code."""
+    if not isinstance(config, dict):
+        raise ValueError(f"{filename}: config must be a JSON object")
+    if config.get("schema_version") != 1:
+        raise ValueError(f"{filename}: schema_version must be 1")
+    if not isinstance(config.get("model"), str) or not config["model"].strip():
+        raise ValueError(f"{filename}: model must be a non-empty string")
+    if not isinstance(config.get("voice"), str) or not config["voice"].strip():
+        raise ValueError(f"{filename}: voice must be a non-empty string")
+    blocks = config.get("blocks")
+    if not isinstance(blocks, list) or not blocks:
+        raise ValueError(f"{filename}: blocks must be a non-empty array")
+    for index, block in enumerate(blocks, start=1):
+        if not isinstance(block, dict):
+            raise ValueError(f"{filename}: block {index} must be an object")
+        if not isinstance(block.get("style"), str) or not block["style"].strip():
+            raise ValueError(f"{filename}: block {index} style must be a non-empty string")
+        if not isinstance(block.get("text"), str) or not block["text"].strip():
+            raise ValueError(f"{filename}: block {index} text must be a non-empty string")
+
+
 def download_file(file_id: str) -> bytes:
     url = "https://drive.google.com/uc?" + urlencode({"export": "download", "id": file_id})
     with request(url) as response:
@@ -203,28 +226,41 @@ def main(argv=None) -> int:
         candidates = []
         for item in files:
             filename = item["name"]
-            if not filename.lower().endswith(".py") or filename.startswith("_"):
+            if filename.startswith("_"):
+                continue
+            suffix = Path(filename).suffix.lower()
+            if suffix not in {".py", ".json"}:
                 continue
             slug = slug_from_filename(filename)
             branch = f"episodes/{slug}"
             if not branch_exists(branch):
-                candidates.append((item, slug, branch))
+                candidates.append((item, slug, branch, "config" if suffix == ".json" else "legacy"))
 
         if not candidates:
             write_meta(out_meta, {"found": False})
-            print('No unprocessed .py files found in the public Drive folder.')
+            print('No unprocessed episode configs or legacy scripts found in the public Drive folder.')
             return 0
 
-        candidates.sort(key=lambda c: c[1])
+        # Prefer the config-driven path when a legacy script and config share a slug.
+        candidates.sort(key=lambda c: (c[1], 0 if c[3] == "config" else 1, c[0]["name"].lower()))
 
-        item, slug, branch = candidates[0]
+        item, slug, branch, input_type = candidates[0]
         source = download_file(item["id"])
-        text = validate_script(source, item["name"])
-        out_script = Path(args.out_script)
-        out_script.parent.mkdir(parents=True, exist_ok=True)
-        out_script.write_text(text, encoding="utf-8")
+        if input_type == "legacy":
+            script = validate_script(source, item["name"])
+            out_path = Path(args.out_script)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(script, encoding="utf-8")
+        else:
+            try:
+                config = json.loads(source.decode("utf-8-sig"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                raise ValueError(f"{item['name']}: invalid UTF-8 JSON: {exc}") from exc
+            validate_voiceover_config(config, item["name"])
+            out_path = Path("voiceover_config.json")
+            out_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         metadata = {"found": True, "file_id": item["id"], "filename": item["name"],
-                    "slug": slug, "branch": branch}
+                    "slug": slug, "branch": branch, "input_type": input_type}
         write_meta(out_meta, metadata)
         print(json.dumps(metadata))
         return 0
