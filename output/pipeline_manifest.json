@@ -1,0 +1,11 @@
+{
+  "branch": "episodes/dec-14-condo-exit",
+  "generated_at_utc": "2026-12-14T00:38:55.315531+00:00",
+  "audio_release_tag": "audio-episodes-dec-14-condo-exit",
+  "audio_download_url": "https://github.com/rickGrimes17/crayonCapitalWorkflow/releases/download/audio-episodes-dec-14-condo-exit/narration.wav",
+  "audio_duration_sec": 284.32,
+  "beat_count": 70,
+  "clean_transcript": "clean_transcript.txt",
+  "timecoded_script": "timecoded_script.txt",
+  "beats": "beats.json"
+}
