@@ -1,0 +1,7 @@
+case,months,gross_price,selling_cost_rate,selling_cost,mortgage_baseline,assessment,net_carry,comparable_net,versus_cash_now
+cash_now,0,260000,0.05,13000,180000,12000,0,55000,0
+original_contract_if_it_closed,0,285000,0.05,14250,180000,12000,0,78750,23750
+wait_4_months_actual_story,4,275000,0.05,13750,180000,12000,5000,64250,9250
+wait_6_months_break_even,6,267894.7368421053,0.05,13394.7368421053,180000,12000,7500,55000,0
+wait_6_months_same_cash_price,6,260000,0.05,13000,180000,12000,7500,47500,-7500
+wait_6_months_worse_cash_price,6,250000,0.05,12500,180000,12000,7500,38000,-17000
