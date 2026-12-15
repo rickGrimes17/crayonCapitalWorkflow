@@ -1,0 +1,3 @@
+# TUE-005 Editorial assessment
+
+Owner-revised narration is authoritative and unchanged. Sole producer continuity and numerical check against the illustrative model: $240 for the weekend, $385 for a week, $1,570 for keys, $5 left after a Monday move only if the move costs nothing. The paid move is infeasible Monday; Friday works because payroll clears before motel checkout and key pickup. Exact speech-block text rejoined byte-for-byte to the transcript. 1,268 words; the configured runner plans three uncached requests. Alignment and actual speech still require post-generation checks; no independent serving-audience validation.
