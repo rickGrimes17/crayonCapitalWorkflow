@@ -1,0 +1,3 @@
+# TUE-006 | Editorial assessment
+
+Solo first-listen review, not blinded or audience tested. The $300 opening earns a concrete question; the delayed repayments and the older example explain Nina’s choices without asking the viewer to label her friends as villains. The failed replacement adds story value because it shows the kind of weekend the decision could produce. The remaining tone risk is the private ask sounding like a done deal; the exact draft makes the amount optional and commits to checking back if someone can’t pay. The repaired agreement at the end, not the arithmetic, earns the final minute. Roughly eight minutes at 135–150 spoken words/minute, before pauses; no audio generated. The owner approved the exact narration; no changes were made for recording.
