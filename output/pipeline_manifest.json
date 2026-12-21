@@ -1,0 +1,11 @@
+{
+  "branch": "episodes/dec-21-group-trip-cancellation",
+  "generated_at_utc": "2026-12-21T05:32:25.905094+00:00",
+  "audio_release_tag": "audio-episodes-dec-21-group-trip-cancellation",
+  "audio_download_url": "https://github.com/rickGrimes17/crayonCapitalWorkflow/releases/download/audio-episodes-dec-21-group-trip-cancellation/narration.wav",
+  "audio_duration_sec": 339.77,
+  "beat_count": 83,
+  "clean_transcript": "clean_transcript.txt",
+  "timecoded_script": "timecoded_script.txt",
+  "beats": "beats.json"
+}
