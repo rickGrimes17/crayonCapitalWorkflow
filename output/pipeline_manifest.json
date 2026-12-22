@@ -1,0 +1,11 @@
+{
+  "branch": "episodes/dec-22-no-interest-financing",
+  "generated_at_utc": "2026-12-22T04:55:29.557376+00:00",
+  "audio_release_tag": "audio-episodes-dec-22-no-interest-financing",
+  "audio_download_url": "https://github.com/rickGrimes17/crayonCapitalWorkflow/releases/download/audio-episodes-dec-22-no-interest-financing/narration.wav",
+  "audio_duration_sec": 411.25,
+  "beat_count": 100,
+  "clean_transcript": "clean_transcript.txt",
+  "timecoded_script": "timecoded_script.txt",
+  "beats": "beats.json"
+}
