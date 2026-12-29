@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Koda",
+  "blocks": [
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "A few months after paying off your car, you're shopping for a new insurance policy.\n\nYou find one for a hundred and seventy dollars a month. Then, in the paperwork the company sends you, you notice something strange.\n\nYour credit history was one of the things that affected the price.\n\nYou read that part again."
+    },
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "You're not financing the car. You're not applying for a credit card. You're buying insurance for something you already own.\n\nSo you call the company.\n\nYou go over the details with the woman on the phone. It's the same car you've been driving for years. You haven't had any recent accidents.\n\nShe explains that the company also considers information from your credit report when setting your premium."
+    },
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "Until now, you'd thought of your credit history as something that determined how expensive it was to borrow money."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "And you'd spent the better part of two years trying to get to a point where you wouldn't need to borrow any.\n\nIt turns out that, depending on where you live, even someone who walks into a dealership and pays for a car entirely in cash can have the cost of insuring it affected by an old credit card.\n\nYou could go years without asking a bank for a dollar and still be paying a price for something on your credit report."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "The day you made your last car payment, you drove home, took the receipt into the kitchen and stuck it to the fridge.\n\nYou'd been driving that car long enough to watch a few people at work replace theirs twice.\n\nBut there was something else you'd rather spend the money on.\n\nOne of the maintenance technicians at work had told you about an evening course he'd taken at the community college. Industrial maintenance."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You'd seen some of the work he did. Occasionally, when things were quiet, you'd wander over and ask him how something worked.\n\nYou'd quite like to be doing that yourself.\n\nThe next course starts in the fall. Tuition is seven hundred and fifty dollars.\n\nYou've already saved nine hundred."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "It feels a little strange having money sitting in an account that isn't waiting to go to somebody you owe.\n\nOver the last couple of years, you'd paid off the credit card that got you through a period of reduced hours at work. Then an old store card. And finally, the car.\n\nNow, when you put a hundred dollars away at the end of the month, you know what you're working toward.\n\nYou can almost picture yourself walking into that classroom."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Which is why, after the conversation with the insurance company, you start wondering how much something like your credit history could actually be costing you.\n\nIn states where it's permitted, insurers can use what's known as a credit-based insurance score. It's different from the score a lender might use, and it's one of several things that can affect your premium.\n\nImagine two people receiving different quotes for identical coverage.\n\nOne pays a hundred and ten a month. The other pays a hundred and seventy."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Sixty dollars doesn't sound particularly dramatic on an insurance bill."
+    },
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "Over a year, though, the difference comes to seven hundred and twenty."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You look at the price of the evening course again.\n\nIt's almost the entire tuition.\n\nThose insurance prices are illustrative. Real quotes depend on several factors, and the rules around using credit information vary by state.\n\nBut it gives you some idea of how much a difference in the price of an ordinary household expense can matter over time."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "A little while later, you move into a rental closer to work.\n\nOn your first Saturday there, you're unpacking the kitchen when you get a call about the electricity account.\n\nThe utility company needs a deposit.\n\nTwo hundred and forty dollars."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You'd already budgeted for the move. You ask if setting up automatic payments would be enough.\n\nIt isn't, under the terms you're being offered.\n\nThe company has checked information about your credit, and you don't qualify for its alternatives to paying the deposit.\n\nYou ask when you'll get it back."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "They explain that you'll need to meet certain conditions first.\n\nSo you pay it.\n\nThat evening, you open your banking app and look at the account you've been saving for college.\n\nNine hundred dollars has become six hundred and sixty."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You still need seven hundred and fifty to register.\n\nThe deposit may eventually come back to you. In that sense, it's different from the money you're spending on insurance every month."
+    },
+    {
+      "style": "clear, serious documentary narrator, measured pace",
+      "text": "But the college isn't going to accept a promise from the electricity company that you'll get your money back someday."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You need it when registration closes.\n\nFor a moment, you consider taking the difference out of your emergency savings.\n\nThen there's the credit card option.\n\nYou remember how long it took to get rid of the last balance. You close the banking app."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Registration stays open for another couple of months. At the rate you've been saving, you can still make it.\n\nBut you'd like to know what these companies are seeing when they look you up.\n\nBecause from where you're sitting, your finances look better than they have in years.\n\nWhen you pull up your credit report, you start with the car loan."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "It's marked as paid.\n\nYou scroll a little further down and find the payment history.\n\nThere it is."
+    },
+    {
+      "style": "clear, serious documentary narrator, measured pace",
+      "text": "A payment more than thirty days late."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You remember that month. Work had cut your hours, and you'd been trying to keep up with everything on smaller paychecks.\n\nYou'd eventually caught up. The car had been paid off in full.\n\nBoth things are true, and both are part of the record.\n\nPaying off the loan doesn't automatically erase the history of how you paid it. Accurate late payments can generally remain on your credit report for years."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Then, further down the report, you see something you don't recognize."
+    },
+    {
+      "style": "clear, serious documentary narrator, measured pace",
+      "text": "A hundred and eighty dollars owed to your old internet provider."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Apparently, you never returned their equipment.\n\nExcept you remember returning it.\n\nYou remember standing at the counter while the employee scanned the barcode on the modem. You remember him handing you a receipt.\n\nYou get up and start going through the folder of paperwork from the move."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "And there it is, tucked between a few old bills.\n\nYou'd even written the serial number on the back.\n\nYou sit down again and look at the report."
+    },
+    {
+      "style": "clear, serious documentary narrator, measured pace",
+      "text": "The late car payment really happened. There's nothing on the receipt from your final car payment that changes it."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "But this debt shouldn't be here at all.\n\nAnd until you opened the report, you had no idea that businesses checking your credit could be seeing it.\n\nYou don't know whether it affected your insurance quote. You may never find out exactly how much influence any one entry had.\n\nBut you can do something about this one."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You contact the credit reporting company and the internet provider. You send them the details of the equipment return, along with a copy of the receipt.\n\nYou don't need to pay a credit repair company to do this. You can get free copies of your credit reports through AnnualCreditReport dot com and dispute incorrect information yourself.\n\nSeveral weeks go by before you hear back.\n\nThe internet provider confirms that it received the modem. The incorrect debt is removed from your report."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You open the updated report and scroll down to the car loan.\n\nThe late payment is still there.\n\nYou'd quite like to have a clean record again. But there's no outstanding balance you can pay to make that entry disappear.\n\nYou actually missed that payment."
+    },
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "And that gets you thinking about something else."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "For the past few months, you've been buying almost everything with your debit card. You like knowing that whatever you've bought has already been paid for.\n\nBut you could manage your money this way for the next five years without those ordinary debit card purchases building a traditional credit history.\n\nThere'd be no record on your credit report of the groceries you paid for, the money you put aside every month, or the fact that you haven't needed to borrow anything to get through the year."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "A lot of the things you're doing differently now simply wouldn't show up there.\n\nSo you start looking into ways of building a better credit history without getting back into debt.\n\nOne of the options you come across is a secured credit card.\n\nYou could give the card company a deposit of two hundred dollars and receive a card with a spending limit of two hundred."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You could use it to buy something you'd be buying anyway. A tank of gas, perhaps.\n\nIf the issuer reports your payments to the credit bureaus, you'd begin building a record of using credit and paying it back.\n\nAnd with a card that offers a grace period on purchases, you could avoid paying interest by paying the entire statement balance on time and meeting its terms.\n\nThat sounds reasonable enough."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Then you think about the two hundred dollars.\n\nYou've already given the electricity company two hundred and forty. Now you'd be putting another deposit somewhere you couldn't readily use it."
+    },
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "Between the two companies, that's four hundred and forty dollars of your own money tied up."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You look at the registration date for the evening course.\n\nPerhaps the secured card can wait.\n\nYou don't need to finance another car or carry a balance and pay interest just to build a credit history.\n\nAnd if you already have a suitable credit card, you may be able to build a payment record without putting down another deposit at all."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "For now, you decide to keep putting money aside for the course.\n\nBy the end of summer, you've put another two hundred dollars into the college account.\n\nYou have enough to register.\n\nAround the same time, your car insurance is coming up for renewal."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Six months ago, when you bought the policy, you'd assumed the price was something you'd have to live with for a while.\n\nThis time, you spend an evening getting quotes from other companies.\n\nYou keep the coverage and deductibles the same so you can compare what you're actually getting.\n\nOne company offers you a policy for a hundred and thirty-five dollars a month."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "You'd been paying a hundred and seventy.\n\nThat's thirty-five dollars a month you could keep."
+    },
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "Four hundred and twenty over a year, if that price stays the same.\n\nYou don't know how much, if anything, the corrected credit report had to do with the new quote. Different insurers can arrive at different prices using the same information."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "But that's partly why it was worth looking again.\n\nYou didn't have to wait for the late payment to disappear from your credit history before finding out whether somebody else would offer you a better price.\n\nAnd had you simply let the old policy renew, you might never have known.\n\nThere's something worth checking the next time you're asked for an unexpected deposit or receive an unusually expensive insurance quote."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Find out whether information about your credit was used, and which report the company relied on.\n\nYou might find something you still owe. You might find something you've already paid. Or, like the old internet bill, you might find something you never owed in the first place.\n\nEach of those calls for a different response.\n\nAnd before you spend money trying to improve your credit, it's worth knowing which of them you're dealing with."
+    },
+    {
+      "style": "clear, engaging documentary narrator, steady pace",
+      "text": "On the first evening of the course, you leave work and drive straight to the community college."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "There are six other adults in the classroom.\n\nOne of them is finishing a sandwich. Another is still wearing his work boots.\n\nYou recognize a few of the components laid out on the instructor's desk. You've seen them at work, although you've never really understood what they do.\n\nThe instructor picks up a circuit board and begins passing it around."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "When it reaches you, you turn it over and start looking at the different parts.\n\nGetting here took a little longer than you'd expected.\n\nWhat's strange is that, a few months ago, you could have told somebody exactly how much money you owed, how much you earned, and how much you'd saved.\n\nYou thought you had a pretty good understanding of your finances."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "Yet some of the things affecting what you could afford were things you didn't even know to look for.\n\nAnd credit history is just one example.\n\nThere are financial decisions most of us make every year without ever finding out what our other options were, or what was really determining the price we paid.\n\nThat's what we explore here at The Usual Expense."
+    },
+    {
+      "style": "clear, calm documentary narrator, steady pace",
+      "text": "If you'd like to understand a little more about where your money goes, and what you could be doing with it instead, subscribe.\n\nThere's a lot worth discovering."
+    }
+  ]
+}

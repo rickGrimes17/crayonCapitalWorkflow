@@ -1,0 +1,17 @@
+# Episode 9 packaging — final approved-narration reference
+Reference: [Your Life at Every Level of Having Bad Credit](https://www.youtube.com/watch?v=jA4oYmVl_pk), Jimmy says. [Exact reference thumbnail](https://i.ytimg.com/vi/jA4oYmVl_pk/hqdefault.jpg).
+Observed Dec 29: 32,490 views, Dec 14 publication, 229 channel subscribers, 25:01 runtime. 14 contemporaneous comparable 25–27 min uploads yielded rounded counters 441,3500,519,2800,4500,9900,4000,16000,2200,6000,11000,1700,5900,1100; median 3,750; 8.66x descriptive retrospective comparison. Mixed ages/topics; older/similar-age subset median 5,900, ~5.51x. This is not historical age-matched data, CTR, retention or proof packaging caused success. See research.md for exact observations.
+**DNA retained:** personal-finance stakes of bad credit extending beyond borrowing; everyday objects and accumulated consequences, reference's driver POV, concentrated bright price on phone and familiar car, high-contrast focal hierarchy; reference caption samples cover report, deposit/insurance terms and recovery. Title adapted rather than using "every level" because episode is a single story, not a multi-level tour.
+**Original:** course aspiration, paid-off debt, erroneous modem record, deposits as unavailable cash rather than necessarily lost wealth, independent new price comparison, original financial model/figures and owner-revised narration, original illustrated artwork using our warm, cinematic 2D style. No reused image file or source narration.
+
+| Option | Exact title | Exact file and visual |
+|---|---|---|
+| 1 RECOMMENDED | Why Bad Credit Costs You More Even Without Debt | thumbnail_1.png — concerned character beside an oversized phone, "INSURANCE" and "$170/MO," car context |
+| 2 | The Hidden Cost of Bad Credit | thumbnail_2.png — car key tags "PAID OFF" and "STILL PAYING?", character's puzzled expression |
+| 3 | Why Bad Credit Makes Everyday Life More Expensive | thumbnail_3.png — bold "$240 DEPOSIT" notice and lightbulb icon, same character amid moving boxes |
+
+**100-Option Feed Gate, actual rendered pairs:** 
+1. Title supplies the contradiction (credit costs without debt); image shows actual expense and emotion. Both read fast; phone, car icon, amount clearly readable at 120px. Viewer is motivated by own cash-only costs. Progress and autonomy are natural implications, not added promises. Does not reveal solution. Lead: closest transfer of the reference's everyday price shock while giving a clear broad viewer promise.
+2. Title anchors the precise topic; tags communicate paid-off car versus unexpected continuing costs. Both tags legible and key/car recognizable at 120px. Personal financial risk rather than gossip. Tension is avoiding unnecessary ongoing expense; does not claim a loan is still owed or reveal why. 
+3. Title anchors the broader question; deposit notice, bulb and expression specify a tangible non-loan cost. At 120px deposit amount/word legible with clear focal point. Viewer understands an unexpected cash constraint; actual script distinguishes refundable deposits from costs. Does not imply deposit is permanently lost. 
+All title and image units reviewed together; 3 original generated 1280×720 PNGs decoded and seen at full size and 120px. Initial versions of 2 and 3 included title text on the artwork and were rejected and regenerated. No fabricated actual CTR/retention claim. Titles under 60 characters; no publication performed.
