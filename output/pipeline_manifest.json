@@ -1,0 +1,11 @@
+{
+  "branch": "episodes/dec-29-bad-credit-costs",
+  "generated_at_utc": "2026-12-29T04:36:32.984231+00:00",
+  "audio_release_tag": "audio-episodes-dec-29-bad-credit-costs",
+  "audio_download_url": "https://github.com/rickGrimes17/crayonCapitalWorkflow/releases/download/audio-episodes-dec-29-bad-credit-costs/narration.wav",
+  "audio_duration_sec": 681.43,
+  "beat_count": 166,
+  "clean_transcript": "clean_transcript.txt",
+  "timecoded_script": "timecoded_script.txt",
+  "beats": "beats.json"
+}
